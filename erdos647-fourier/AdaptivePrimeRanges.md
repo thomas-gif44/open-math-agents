@@ -1,0 +1,39 @@
+# Successively testing the same shifts in larger prime ranges
+
+For every fixed d<1/2 with d>0, the preceding global estimate improves to
+
+```math
+ C(x)\ll_d x\exp\{-(\log x)^d\}.
+```
+
+More precisely fix 0≤ρ<1 and 0<d<(1−ρ)/2. There is a fixed θ<(1−ρ)log 2 such that, outside O(X exp(−Lᵈ)) integers of any interval of X consecutive integers, at least Lᵈ distinct shifts k≤h=⌊L^θ⌋ each receive enough different primes greater than exp(L^ρ) to furnish more than h+2 divisors of n−k. As before L=log X and one uses n>h for the divisor assertion. The proof uses finitely many prime ranges, with their number depending on d and ρ. In each range we continue only with shifts already known to have received enough primes in the earlier ranges.
+
+## Transferring a search whose tested shifts depend on earlier primes
+
+Write B=1−ρ. Choose 0=g₀<g₁<⋯<gᵣ and exponents a₀=θ>a₁>⋯>aᵣ>0, with aᵢ₋₁+ρ+gᵢ<1 for each i. Range i consists of primes between exp(L^(ρ+gᵢ₋₁)) and exp(L^(ρ+gᵢ)), omitting p≤2h. Begin with all h labels. Before range i, a deterministic function of the earlier observations selects exactly m=⌊L^(aᵢ₋₁)⌋ active shifts. Only these labels can register a hit in this range. The recorded observations include the primes giving hits and their labels. In the independent comparison model, conditional on the earlier observations, each p gives any specified active label with probability 1/p. Primes are independent within this range. No independence between the selected set and the earlier observations is assumed.
+
+**Transfer lemma.** Through range i the probabilities of any event in the recorded observations differ by at most Oᵢ(exp(−m log L))+X^(−1+o(1)) between the integer and comparison models. The same bound holds on conditioning the initial interval on a single residue modulo Q formed from at most Jⱼ+1 distinct primes in each future range j>i, where Jⱼ=⌈100⌊L^(aⱼ₋₁)⌋log L⌉. The residues fixed on these future primes can be arbitrary. Indeed log Q=o(L) uniformly by the strict exponent conditions and the fixed number of ranges.
+
+Here are details of the induction, since selecting the shifts after observing earlier primes changes the counting argument. In range i let J=Jᵢ. Conditional on an earlier history U, expand an arbitrary final event as a function of the current set of prime-label hits by the subset inversion of the previous section. The coefficient for a prescribed configuration T of j distinct primes and labels is a function A_T(U) of absolute value ≤2ʲ. Set it to zero unless every prescribed label is active. Separate the requirement that T's labels be active from the congruences n≡k (mod p) for its pairs. The latter event, writing q=∏_{p∈T}p, has conditional probability 1/q+O(Q/X) by CRT. Given those congruences, the earlier history is sampled in one residue class modulo Qq. For j≤J+1 the induction hypothesis applies with this additional future modulus to the earlier ranges. In the comparison model the corresponding term is exactly q⁻¹ times the comparison expectation of A_T(U).
+
+Consequently the error for this term is at most O(2ʲ) times the previous history error divided by q, plus O(2ʲ Q/X). This holds also with A_T replaced by the indicator that its labels are active. At the first range the previous history error is zero. In summing over j≤J+1, allow every original label, including the inactive ones. The weights 2ʲ/q sum to at most Σ_{j≤J+1}(2hΣ1/p)^j/j!, whose logarithm is O(J log L). At i≥2 this is o(L^(aᵢ₋₂)log L), so the earlier exponential error absorbs the sum, even with an additional factor 3^{J+1}. The integer rounding errors also absorb that factor: their aggregate is X^(−1+o(1)), since log Q+O(J log(3h·exp(L^(ρ+gᵢ))))=o(L).
+
+To check the truncation, let R count current hits at active labels. In the model, conditional on any past, the (J+1)st binomial moment of R is at most (mΣ1/p)^(J+1)/(J+1)!, with mΣ1/p≤m log L. For the integer moment sum over all configurations of size J+1 using the active-label indicator in the preceding comparison. This transfers the moment with the same absorbed errors. The pointwise truncation bound (1+3^{J+1})(R choose J+1) now costs O(exp(−m log L))+X^(−1+o(1)) in both models. Comparing the truncated sums completes the induction. This argument controls events with exponentially small probabilities.
+
+## Choice of ranges and the divisor certificate
+
+Put q₀=2 log 2−1. In range i, of width Δᵢ=gᵢ−gᵢ₋₁ in the exponent, retain shifts with at least ⌈2Δᵢ log L⌉ hits. The reciprocal-prime sum for this range is (Δᵢ+o(1))log L. Conditional on any history in the comparison model, the Poisson lower coupling of the preceding section applies to the m active labels. Use any fixed vᵢ<Δᵢ sufficiently close to Δᵢ as its mean coefficient. The loss exponent for a single label is arbitrarily close to
+
+```math
+ I_{\Delta_i}(2\Delta_i)=q_0\Delta_i .
+```
+
+If aᵢ<aᵢ₋₁−q₀Δᵢ, a choice of vᵢ gives a positive exponent margin. The binomial lower-tail bound then shows that at least ⌊L^(aᵢ)⌋ labels pass this test except with probability O(exp(−L^(aᵢ))) in the model. Keep exactly that many passing labels, using order of k to break ties. If there are too few, record failure and fill the set to its prescribed size by a deterministic rule. The event that any range failed has probability Oᵣ(exp(−L^(aᵣ))) by summing conditional bounds. The transfer lemma adds an error smaller than this bound. If every range succeeds, every final retained shift has at least 2gᵣ log L distinct primes above exp(L^ρ). When 2gᵣ log 2>θ these primes alone give more than h+2 divisors for sufficiently large X.
+
+For existence of the parameters choose 2d log 2<θ<B log 2, and put G₀=θ/(2 log 2). Then θ−q₀G₀=G₀>d. Also G₀< B/2 and hence G₀<(B−θ)/(1−q₀). Choose G a little above G₀ so that θ−q₀G>d and G<(B−θ)/(1−q₀). Start at g₀=0 and take successive gᵢ=min(G,B−θ+q₀gᵢ₋₁−η), using a sufficiently small fixed η>0. The uncapped recurrence increases to (B−θ−η)/(1−q₀)>G, so it reaches G after finitely many capped steps. Finally set aᵢ=θ−q₀gᵢ−iε for a small fixed ε>0 with aᵣ>d. This gives both the strict congruence-counting levels and the required positive margin at each thinning. Taking ρ=0 and counting n≤h trivially gives the global theorem.
+
+For the manuscript's sparse prime-first family take ρ=1/8 and d=0.43<7/16. On each sufficiently large good scale, a proportion tending to one has ≥L^0.43 shifts where the primes beyond the smooth cutoff **alone** exceed the entire divisor budget. The exceptional O(X exp(−L^0.43)) count is negligible compared with the established family size X exp(−L^0.4). This is a statement about simultaneous genuine failures on the same integer, including integers with prime first shift and a passing full tail.
+
+**Limitation of this calculation.** In this range-by-range Poisson calculation a threshold uΔ log L in a range of width Δ costs at least (u log 2−1)Δ in the exponent, by the tangent line to u log u−u+1 at u=2. The same lower bound holds with zero cost for u≤1. To pay a divisor budget of order L^θ using these distinct primes alone, the sum of uΔ log 2 must reach θ. Thus this exponent accounting leaves a final retention exponent at most gᵣ. Its congruence-counting level requires gᵣ<B−aᵣ, so this particular optimization stops at B/2. This does not impose a barrier on other arguments. In particular the count of exceptional endpoints still grows with X.
+
+**Exact adaptive check.** With h=4 use 11,13 in range one and 17,19 in range two. Keep the two shifts with most first-range hits, breaking ties by smaller shift, and count those selected shifts with at least two hits in total. Direct enumeration of all 46,189 integers in a period gives 41,651 cases with none, 4,510 with one and 28 with two. Independent enumeration of the labelled CRT configurations gives those same three counts.
