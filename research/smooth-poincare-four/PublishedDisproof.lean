@@ -24,7 +24,7 @@ universe u
 open scoped Manifold ContDiff ContinuousMap
 
 local notation "Model₄" => EuclideanSpace ℝ (Fin 4)
-local notation "Sphere₄" => ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)
+local notation "Sphere₄" => (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)
 
 theorem OMA.disproof :
     ¬ (∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace Model₄ M]
