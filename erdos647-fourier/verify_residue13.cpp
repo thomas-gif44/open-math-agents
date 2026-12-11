@@ -18,12 +18,13 @@ static_assert(sizeof(Index) >= 8);
 
 std::vector<int> shifts(int phase, int last) {
     std::vector<int> result = {1,2,3,4,5,6,7,8,9,10,12,14,16};
+    if (last == 12) result.resize(11);
     if (last == 168) {
         for (int k : {18,20,24,30,48,168}) result.push_back(k);
         for (int k : {56,120}) if ((A + phase*W - k) % 128 == 0) result.push_back(k);
         for (int k : {36,54,72}) if ((A + phase*W - k) % 27 == 0) result.push_back(k);
     }
-    assert(result.size() == (last == 168 ? 21U : 13U));
+    assert(result.size() == (last == 168 ? 21U : (last == 12 ? 11U : 13U)));
     return result;
 }
 
@@ -109,7 +110,7 @@ int main(int argc, char** argv) {
     Index T = std::strtoul(argv[1], nullptr, 10);
     int phase = std::atoi(argv[2]), last = std::atoi(argv[3]), bound = std::atoi(argv[4]);
     if (T < 6 || T > 100000000000000UL || phase < 0 || phase > 5 ||
-        (last != 16 && last != 168) || bound < 211 || bound > 52111) return 1;
+        (last != 12 && last != 16 && last != 168) || bound < 211 || bound > 52111) return 1;
     auto K = shifts(phase,last);
     auto tests = constraints(phase,K,bound);
     // Use 43 in the initial wheel and 41 in the bit tables in this replay.
